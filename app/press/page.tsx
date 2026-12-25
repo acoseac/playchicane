@@ -28,6 +28,7 @@ const facts: [string, React.ReactNode][] = [
   ["Platform", `iPhone, ${site.platform}`],
   ["Genre", "Racing team management"],
   ["Set in", "1992, in an invented championship"],
+  ["Adverts", "None"],
   ["Release", site.appStoreURL ? "Out now" : "Coming to the App Store"],
   ["Language", "English, with UK or US radio voices"],
   ["Contact", <a key="mail" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>],

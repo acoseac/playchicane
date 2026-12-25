@@ -61,7 +61,7 @@ picture and taking it.
 ## Claims on this site are checked
 
 Everything the site says about the game can be seen in the game or in a screenshot here. Undecided,
-so not claimed: a price, a release date, and "no ads". The site says only that nothing you can buy
-will ever make a car faster, which is settled in the game's ADR 0004.
+so not claimed: a price and a release date. Promised: no ads (owner, 25 December 2026), and nothing you
+can buy will ever make a car faster, which is settled in the game's ADR 0004.
 
 No real racing series, team, driver or circuit is named anywhere, and neither is any other game.

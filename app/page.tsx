@@ -152,7 +152,7 @@ export default function Home() {
           <div>
             <h2>Yours, on your phone</h2>
             <p className="lede">
-              Plays offline, with no account. It does not collect anything about you. Nothing you can buy
+              No ads. Plays offline, with no account. It does not collect anything about you. Nothing you can buy
               will ever make your car faster.
             </p>
             <div className="actions">

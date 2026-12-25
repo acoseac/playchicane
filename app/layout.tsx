@@ -10,7 +10,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", v
 
 const title = "Chicane: Racing Manager, the racing team game for iPhone";
 const description =
-  "Run your own racing team in 1992. Pick two drivers, build the car and make the calls on race day. A racing manager game for iPhone that plays offline.";
+  "Run your own racing team in 1992. Pick two drivers, build the car and make the calls on race day. A racing manager game for iPhone that plays offline, with no ads.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
