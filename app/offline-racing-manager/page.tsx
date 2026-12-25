@@ -47,7 +47,7 @@ export default function Offline() {
       <section style={{ paddingTop: 0 }}>
         <div className="wrap split flip">
           <div>
-            <h2>And it is always 1992</h2>
+            <h2>And it starts in 1992</h2>
             <p className="lede">
               Start lights, pit boards, a radio that crackles, and trucks driving through the night to the next country. No
               computer tells you what to do. You have an engineer with a pencil.
