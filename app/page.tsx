@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CircuitMap from "@/components/CircuitMap";
-import ComingSoon from "@/components/ComingSoon";
+import GetTheGame from "@/components/GetTheGame";
 import JsonLd from "@/components/JsonLd";
 import Phone from "@/components/Phone";
 import circuits from "@/lib/circuits.json";
@@ -73,10 +73,7 @@ export default function Home() {
             It is 1992. You have two drivers, one car and eighteen races. A racing manager game for iPhone.
           </p>
           <div className="actions">
-            <ComingSoon />
-            <Link className="btn quiet" href="/how-it-plays/">
-              How it plays
-            </Link>
+            <GetTheGame href="/how-it-plays/">How it plays</GetTheGame>
           </div>
           {!site.appStoreURL && <p className="soon">Coming to the App Store.</p>}
         </div>

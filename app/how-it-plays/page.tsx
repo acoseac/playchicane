@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ComingSoon from "@/components/ComingSoon";
+import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
 
 export const metadata: Metadata = {
@@ -83,10 +82,7 @@ export default function HowItPlays() {
             </div>
           </div>
           <div className="actions" style={{ marginTop: 48 }}>
-            <ComingSoon />
-            <Link className="btn quiet" href="/circuits/">
-              See the circuits
-            </Link>
+            <GetTheGame href="/circuits/">See the circuits</GetTheGame>
           </div>
         </div>
       </section>

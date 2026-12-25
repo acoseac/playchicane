@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ComingSoon from "@/components/ComingSoon";
+import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
 
 export const metadata: Metadata = {
@@ -53,10 +53,7 @@ export default function Offline() {
               computer tells you what to do. You have an engineer with a pencil.
             </p>
             <div className="actions">
-              <ComingSoon />
-              <Link className="btn quiet" href="/how-it-plays/">
-                How it plays
-              </Link>
+              <GetTheGame href="/how-it-plays/">How it plays</GetTheGame>
             </div>
           </div>
           <Image
