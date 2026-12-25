@@ -6,48 +6,29 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./chrome.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-archivo",
-});
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
+
+const title = "Chicane: Racing Manager, the racing team game for iPhone";
+const description =
+  "Run your own racing team in 1992. Pick two drivers, build the car and make the calls on race day. A racing manager game for iPhone that plays offline.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — an eighteen-race season that won't go to plan`,
-    template: `%s — ${site.shortName}`,
-  },
-  description:
-    "Own a racing team, run two drivers across an eighteen-race season, develop the car and call the strategy live. An AI Race Director makes every race a different story. Coming to iPhone.",
+  title: { default: title, template: `%s | ${site.shortName}` },
+  description,
+  applicationName: site.shortName,
   openGraph: {
     type: "website",
-    url: site.url,
     siteName: site.shortName,
-    title: `${site.name}`,
-    description:
-      "Two drivers. Eighteen races. Two championships. A race director that refuses to let the season settle.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chicane: Racing Manager" }],
+    title,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chicane: Racing Manager. You run the team." }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.name,
-    description:
-      "Two drivers. Eighteen races. Two championships. A race director that refuses to let the season settle.",
-    images: ["/og.png"],
-  },
-  icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: "/icon.png",
-  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  icons: { icon: [{ url: "/icon.png", type: "image/png" }], apple: "/apple-touch-icon.png" },
 };
 
-export const viewport = {
-  themeColor: "#0a0a0c",
-  colorScheme: "dark" as const,
-};
+export const viewport = { themeColor: "#121212", colorScheme: "dark" as const };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

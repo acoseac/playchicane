@@ -1,87 +1,76 @@
-import type { CircuitCard } from "@/lib/series";
-
 /**
- * A circuit, drawn from the layout the season publishes.
+ * A circuit, drawn from the game's own layout. The shapes are generated, never
+ * traced, which is why they can be drawn here at all.
  *
- * The shapes are **generated, never traced** (invariant 7 in the game's
- * CLAUDE.md), which is exactly why they can be drawn here at all: they are the
- * game's own circuits rather than anybody's, and the layout is already on the
- * wire as normalised points because the app draws its race map from the same
- * numbers.
- *
- * Two strokes, not one: a wide dark casing and a lighter road over it, which
- * is what makes a hairpin read as road crossing under road rather than as a
- * line crossing a line. The start line is a tick at progress zero, because the
- * generator centres progress 0 on the longest straight and that is where the
- * pit lane is.
+ * `cars` puts dots on it, lapping by CSS alone: the page still needs no script,
+ * and under Reduce Motion they stand where they are.
  */
-export default function CircuitMap({
-  circuit,
-  size = 180,
-  tint = "var(--accent)",
-}: {
-  circuit: CircuitCard;
-  size?: number;
-  tint?: string;
-}) {
-  const points = pairs(circuit.layout);
-  if (points.length < 3) return null;
+const sectors = ["var(--s1)", "var(--s2)", "var(--s3)"];
 
-  // Fit the shape to the box with a margin, preserving aspect: a circuit is a
-  // shape and stretching one to fill a square makes two circuits look alike.
+export default function CircuitMap({
+  points,
+  cars = [],
+  label,
+}: {
+  points: number[][];
+  cars?: { colour: string; seconds: number; at: number }[];
+  label?: string;
+}) {
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  const span = Math.max(maxX - minX, maxY - minY) || 1;
-  const margin = 8;
-  const scale = (100 - margin * 2) / span;
-  const offsetX = margin + ((span - (maxX - minX)) * scale) / 2;
-  const offsetY = margin + ((span - (maxY - minY)) * scale) / 2;
-  const at = (p: readonly [number, number]) =>
-    [(p[0] - minX) * scale + offsetX, (p[1] - minY) * scale + offsetY] as const;
-
-  const d =
-    points.map((p, i) => `${i === 0 ? "M" : "L"}${fixed(at(p))}`).join("") + "Z";
-
-  // The start tick, square across the road at the first point.
-  const start = at(points[0]);
-  const next = at(points[1 % points.length]);
-  const angle = Math.atan2(next[1] - start[1], next[0] - start[0]) + Math.PI / 2;
-  const tick = 4.5;
-
+  const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
+  const [w, h] = [Math.max(...xs) - x0, Math.max(...ys) - y0];
+  const k = 200 / Math.max(w, h);
+  const at = points.map(([x, y]) => [(x - x0) * k, (y - y0) * k]);
+  // Every layout point is the handle of a curve between its neighbours'
+  // midpoints, so a corner is round however large the map is drawn.
+  const xy = (x: number, y: number) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  const mid = (i: number) => {
+    const [a, b] = [at[i % at.length], at[(i + 1) % at.length]];
+    return xy((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+  };
+  const path = (from: number, to: number) => {
+    let d = `M${mid(from)}`;
+    for (let i = from + 1; i <= to; i++) d += `Q${xy(at[i % at.length][0], at[i % at.length][1])} ${mid(i)}`;
+    return d;
+  };
+  const whole = path(0, at.length);
+  const third = Math.round(at.length / 3);
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      focusable="false"
-      style={{ display: "block", flex: "0 0 auto" }}
+      className="lap"
+      viewBox={`-10 -10 ${(w * k + 20).toFixed(1)} ${(h * k + 20).toFixed(1)}`}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
     >
-      <path d={d} fill="none" stroke="var(--bg-deep)" strokeWidth={7} strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={tint} strokeWidth={3.4} strokeLinejoin="round" />
-      <line
-        x1={start[0] + Math.cos(angle) * tick}
-        y1={start[1] + Math.sin(angle) * tick}
-        x2={start[0] - Math.cos(angle) * tick}
-        y2={start[1] - Math.sin(angle) * tick}
-        stroke="var(--text)"
-        strokeWidth={2.2}
-        strokeLinecap="round"
-      />
+      <path d={whole} fill="none" stroke="var(--raised)" strokeWidth={12} strokeLinejoin="round" />
+      {sectors.map((c, i) => (
+        <path
+          key={c}
+          d={path(i * third, i === 2 ? at.length : (i + 1) * third)}
+          fill="none"
+          stroke={c}
+          strokeWidth={5}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+      ))}
+      {cars.map((car, i) => (
+        <circle
+          key={i}
+          r={car.colour === "var(--gold)" ? 5.5 : 4}
+          fill={car.colour}
+          stroke="#121212"
+          strokeWidth={1.5}
+          style={{
+            offsetPath: `path("${whole}")`,
+            offsetDistance: `${car.at * 100}%`,
+            animationDuration: `${car.seconds}s`,
+            animationDelay: `${-car.at * car.seconds}s`,
+          }}
+        />
+      ))}
     </svg>
   );
-}
-
-function pairs(flat: number[]): (readonly [number, number])[] {
-  const out: (readonly [number, number])[] = [];
-  for (let i = 0; i + 1 < flat.length; i += 2) out.push([flat[i], flat[i + 1]] as const);
-  return out;
-}
-
-function fixed(p: readonly [number, number]): string {
-  return `${p[0].toFixed(2)} ${p[1].toFixed(2)}`;
 }

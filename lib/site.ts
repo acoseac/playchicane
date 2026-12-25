@@ -6,12 +6,15 @@
 export const site = {
   name: "Chicane: Racing Manager",
   shortName: "Chicane",
-  tagline: "You run the team. The rules are fair, the weather isn't.",
   url: "https://playchicane.com",
   supportEmail: "support@playchicane.com",
   privacyEmail: "privacy@playchicane.com",
   platform: "iOS 26 or later",
   developer: "Arsenie Coseac",
-  /** Last substantive edit to the privacy policy. Move it when the text moves. */
-  privacyUpdated: "20 September 2026",
+  /** Last substantive edit to the privacy policy. The app shows the same date
+      (Chicane/Help/HelpText.swift). Move both when the text moves. */
+  privacyUpdated: "25 December 2026",
+  /** The App Store page. Empty until there is one; every button and the
+      structured data follow it. */
+  appStoreURL: "",
 } as const;

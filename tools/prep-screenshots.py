@@ -7,7 +7,7 @@ SRC = ROOT / "raw-screenshots"
 DST = ROOT / "public" / "screenshots"
 DST.mkdir(parents=True, exist_ok=True)
 
-TARGET_W = 804  # 402 pt at 2x — sharp on retina, half the pixels of the 3x capture
+TARGET_W = 724  # the width components/Phone.tsx declares; sharp on retina
 
 for src in sorted(SRC.glob("*.png")):
     im = Image.open(src).convert("RGB")

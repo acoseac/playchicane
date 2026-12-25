@@ -1,294 +1,197 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import CircuitMap from "@/components/CircuitMap";
+import ComingSoon from "@/components/ComingSoon";
+import JsonLd from "@/components/JsonLd";
+import Phone from "@/components/Phone";
+import circuits from "@/lib/circuits.json";
+import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const cars = [
+  { colour: "var(--gold)", seconds: 17, at: 0.31 },
+  { colour: "var(--gold)", seconds: 17.6, at: 0.2 },
+  { colour: "#fff", seconds: 16.8, at: 0.42 },
+  { colour: "#fff", seconds: 17.2, at: 0.36 },
+  { colour: "#fff", seconds: 17.9, at: 0.12 },
+  { colour: "#fff", seconds: 18.1, at: 0.05 },
+];
+
+const shots = [
+  { shot: "home", title: "Your garage", line: "Pick up where you left off.", alt: "The first screen of Chicane: a racing car being repaired at night in a small garage." },
+  { shot: "quali", title: "Saturday", line: "Nine hundredths short. Again?", alt: "Qualifying. One of your drivers needs nine hundredths of a second to go through." },
+  { shot: "lights", title: "Five red lights", line: "Hold your breath.", alt: "Five red start lights over the circuit." },
+  { shot: "race", title: "The race", line: "Two cars. Both yours.", alt: "The race: a 3D circuit through a city, and a panel for each of your two drivers." },
+  { shot: "evening", title: "That evening", line: "Your driver needs a cup of tea.", alt: "After the race: a mechanic sits by the covered car, and a driver tells you how it went." },
+  { shot: "paper", title: "Monday", line: "Somebody else is on the front page.", alt: "A newspaper on a table with coffee and a croissant." },
+  { shot: "factory", title: "The factory", line: "Turn the car. Then make it faster.", alt: "The factory: your car as a 3D model, with a new wing on the way." },
+  { shot: "road", title: "The road", line: "Next stop, another country.", alt: "The team's trucks on the road to the next race." },
+];
+
 export default function Home() {
+  const lap = circuits.find((c) => c.id === "drakemoor")!;
   return (
     <>
-      {/* ---------------------------------------------------------- Hero */}
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: site.name,
+            alternateName: site.shortName,
+            url: `${site.url}/`,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            name: site.name,
+            url: `${site.url}/`,
+            image: `${site.url}/og.png`,
+            description:
+              "A racing team management game for iPhone, set in 1992. Run two drivers over an eighteen-race season, build the car and make the calls on race day.",
+            genre: ["Racing management", "Sports management", "Strategy"],
+            gamePlatform: "iPhone",
+            operatingSystem: site.platform,
+            applicationCategory: "GameApplication",
+            playMode: "SinglePlayer",
+            inLanguage: "en",
+            author: { "@type": "Person", name: site.developer },
+          },
+        ]}
+      />
+
       <section className="hero">
-        <div className="halftone" aria-hidden />
+        <div className="hero-art">
+          <Image src="/art/hero.webp" alt="" width={1920} height={1080} priority />
+        </div>
         <div className="wrap hero-inner">
+          <h1>You run the team.</h1>
+          <p className="lede">
+            It is 1992. You have two drivers, one car and eighteen races. A racing manager game for iPhone.
+          </p>
+          <div className="actions">
+            <ComingSoon />
+            <Link className="btn quiet" href="/how-it-plays/">
+              How it plays
+            </Link>
+          </div>
+          {!site.appStoreURL && <p className="soon">Coming to the App Store.</p>}
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap split">
           <div>
-            <span className="badge">
-              <span className="dot" aria-hidden />
-              Coming to the App&nbsp;Store
-            </span>
-            <h1 className="masthead" style={{ marginTop: 24 }}>
-              You run the team.
-              <span className="line2">You don&apos;t drive.</span>
-            </h1>
-            <p className="hero-lede">
-              Two drivers. Eighteen races. Two championships. And a race director whose whole job is
-              to make sure the season you&apos;re playing is never the season you planned.
+            <h2>“These tyres are gone.”</h2>
+            <p className="lede">
+              Your driver is eighth and wants to stop. The map shows where the car would come back out: fourteenth. You
+              have a few seconds.
             </p>
-            <div className="hero-cta">
-              <Link href="/how-it-plays/" className="btn">
-                See how it plays
-              </Link>
-              <Link href="/press/" className="btn ghost">
-                Press kit
-              </Link>
-            </div>
-            <p className="hero-meta">
-              iPhone · {site.platform} · a race weekend fits in a commute
+            <p className="lede">
+              That is the whole game. You never touch the wheel. You make the calls, and then you live with them.
             </p>
           </div>
+          <Phone
+            shot="callbox"
+            alt="A call during a race. The driver says: These tyres are gone. I’ve got nothing left, I need to box. Two answers: box now, or stay out."
+          />
+        </div>
+      </section>
 
-          <div className="phone tilt">
-            <Image
-              src="/screenshots/race-radio-decision.webp"
-              alt="A race in progress on lap 17. The circuit map places cars at their real gap to the leader, the timing tower runs alongside, and race engineer Ren Okada is on the radio: “Aya, that’s enough of that — this set won’t reach the flag and I don’t want to gamble. Manage them for 14 laps — buys you 2 laps.” The projection reads +0.32s a lap for +2 laps of tyre, with three answers: fourteen laps, hold it, or keep pushing."
-              width={804}
-              height={1748}
-              priority
-            />
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap head">
+          <h2>One weekend, about ten minutes</h2>
+        </div>
+        <div className="rail" tabIndex={0} role="region" aria-label="Pictures from the game">
+          {shots.map((s) => (
+            <figure key={s.shot}>
+              <Phone shot={s.shot} alt={s.alt} />
+              <figcaption>
+                <b>{s.title}</b>
+                {s.line}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="band">
+        <Image src="/art/road-wide.webp" alt="Two red race trucks on a mountain road at dusk." width={1920} height={1080} />
+        <div className="band-words">
+          <div className="wrap">
+            <h2>Sixteen countries by truck</h2>
+            <p className="lede" style={{ color: "#e6e6e8" }}>
+              Between races you travel, read the paper, talk to your drivers and spend money you do not have.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* --------------------------------------------------------- Facts */}
-      <section style={{ paddingBottom: 0 }}>
-        <div className="wrap">
-          <dl className="facts">
-            <div>
-              <dt>Teams</dt>
-              <dd>12</dd>
-            </div>
-            <div>
-              <dt>Races a season</dt>
-              <dd>18</dd>
-            </div>
-            <div>
-              <dt>Championships live</dt>
-              <dd>2</dd>
-            </div>
-            <div>
-              <dt>Minutes a weekend</dt>
-              <dd>10–15</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ Race director */}
       <section>
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">The hook</p>
-            <h2 className="masthead">A race director that won&apos;t let the season settle</h2>
-            <p>
-              The problem with management games is that they become spreadsheets. Once you understand
-              the model, the season resolves itself and there is nothing left to be present for.
-              Chicane&apos;s answer is a director sitting above the simulation, spending a drama budget
-              on weather, failures, safety cars, stewards&apos; decisions and the occasional genuine
-              freak incident.
-            </p>
-          </div>
-
-          <div className="grid three">
-            <div className="card">
-              <h3>It telegraphs</h3>
-              <p>
-                An event that simply happens to you is punishment. The same event, called one to three
-                laps out, is a decision — and the outcome is yours either way. &ldquo;Vibration
-                reported: box now and lose 22 seconds, or run it and risk the tyre.&rdquo;
-              </p>
-            </div>
-            <div className="card">
-              <h3>It plays fair</h3>
-              <p>
-                A fairness governor stops the drama from piling onto one team, and every roll comes
-                from a seeded generator — so a race can be replayed exactly. Nothing is invented to
-                punish you for leading.
-              </p>
-            </div>
-            <div className="card">
-              <h3>It never decides the result</h3>
-              <p>
-                The simulation produces the outcome; the director only chooses which pressures the
-                race is under. Optional on-device narration writes about what happened — it is never
-                allowed to change it.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <hr className="rule" />
-
-      {/* ----------------------------------------------------- Weather */}
-      <section>
-        <div className="wrap grid two" style={{ alignItems: "center", gap: 60 }}>
+        <div className="wrap split flip">
           <div>
-            <p className="eyebrow">Legible, tense, survivable</p>
-            <h2 className="masthead" style={{ fontSize: "clamp(1.9rem, 4.4vw, 2.7rem)", marginBottom: 18 }}>
-              Rain you can see coming
-            </h2>
-            <p style={{ color: "var(--text-dim)" }}>
-              Weather arrives on a radar that tells the truth in stages: a window band while the front
-              is still a guess, the exact lap once it is telegraphed, live per-sector arcs only when the
-              rain is genuinely on the road. A front three laps out is a decision. Rain with no warning
-              is a dice roll, and dice rolls are how players quit.
+            <h2>No two races are the same</h2>
+            <p className="lede">
+              Rain on half the lap. A radio that dies at the worst moment. A safety car just after you stopped. Once, a dog.
             </p>
-            <p style={{ color: "var(--text-dim)" }}>
-              The same rule runs through everything: a wrong call should cost you positions, never the
-              season.
+            <p className="lede">
+              You usually get a warning and a choice. The game never cheats to make it exciting.
             </p>
-            <figure className="pull" style={{ marginTop: 30 }}>
-              <p>Track&apos;s dry. Slicks for anyone still on wets.</p>
-              <cite>Lap 39 · Circuito de Valmara · the race that produced these screenshots</cite>
-            </figure>
+            <div className="actions">
+              <Link className="btn quiet" href="/circuits/">
+                See all eighteen circuits
+              </Link>
+            </div>
           </div>
-          <figure className="detail">
-            <Image
-              src="/screenshots/weather-radar-detail.webp"
-              alt="The Met Radar sheet, headed “The sky” and marked settled. The circuit sits inside two dashed range rings with an arrow showing which way the wind is carrying the front, above a timeline running from lap 1 to lap 58. Underneath, two separately labelled lines: Now — “The whole lap is dry.” Next — “Nothing more on the radar.”"
-              width={980}
-              height={1120}
-            />
-            <figcaption>
-              Two tenses, and neither is allowed to stand in for the other: <b>now</b> is what this lap
-              is doing, <b>next</b> is what changes and roughly when.
-            </figcaption>
-          </figure>
+          <CircuitMap points={lap.points} cars={cars} label={`${lap.name}, ${lap.country}, with six cars lapping it`} />
         </div>
       </section>
 
-      <hr className="rule" />
-
-      {/* -------------------------------------------------- Screenshots */}
-      <section>
-        <div className="wrap">
-          <div className="head">
-            <p className="eyebrow">On the phone</p>
-            <h2 className="masthead">A weekend, start to finish</h2>
-            <p>
-              Portrait, one-handed, and fully interruptible — a race survives a phone call without
-              losing its place. These are real screenshots from a real season.
+      <section style={{ background: "var(--bg-deep)" }}>
+        <div className="wrap split">
+          <div>
+            <h2>Yours, on your phone</h2>
+            <p className="lede">
+              Plays offline, with no account. It does not collect anything about you. Nothing you can buy
+              will ever make your car faster.
             </p>
+            <div className="actions">
+              <Link className="btn quiet" href="/offline-racing-manager/">
+                Playing offline
+              </Link>
+              <Link className="btn quiet" href="/privacy/">
+                Privacy
+              </Link>
+            </div>
           </div>
-
-          <div className="shots">
-            <figure className="shot">
-              <Image
-                src="/screenshots/setup-preRace.webp"
-                alt="The pre-race screen for Circuito de Valmara, showing overtaking difficulty, downforce and tyre-wear ratings, the rain forecast, a starting-tyre choice and three setup sliders."
-                width={804}
-                height={1748}
-              />
-              <figcaption>
-                <b>Set up the car</b>
-                Every property on this screen changes a decision. Wing, suspension and brake bias each
-                curve, so the optimum sits inside the range — and the defaults are already what your own
-                engineers would arrive at.
-              </figcaption>
-            </figure>
-
-            <figure className="shot">
-              <Image
-                src="/screenshots/qualifying-plan.webp"
-                alt="Knockout qualifying: two driver cards side by side choosing number of runs, tyre compound and when to go out, above the entry list."
-                width={804}
-                height={1748}
-              />
-              <figcaption>
-                <b>Qualify</b>
-                Three knockout segments, three decisions each: how many runs, which compound, when to go
-                out. The track rubbers in, so later is faster — until a red flag ends the segment where
-                it stands.
-              </figcaption>
-            </figure>
-
-            <figure className="shot">
-              <Image
-                src="/screenshots/race-director.webp"
-                alt="Lap 28 of 58 at Arunta Flats. A yellow banner across the top of the race screen reads “A car is reporting a slow puncture — expected next lap.” Below it, the circuit map, the timing tower, and a car sitting in sixth place with nothing left on its tyres."
-                width={804}
-                height={1748}
-              />
-              <figcaption>
-                <b>Race</b>
-                The banner is the director giving you a lap&apos;s warning. Underneath it, a car in sixth
-                with nothing left on its tyres — cars sit on the map at their real gap to the leader, so
-                the map and the tower are two views of one truth.
-              </figcaption>
-            </figure>
-          </div>
+          <Image
+            src="/art/trophy.webp"
+            alt="A gold trophy from the game: a cup leaning on a block of glass."
+            width={700}
+            height={899}
+            style={{ margin: "0 auto", maxWidth: 330, width: "100%" }}
+          />
         </div>
       </section>
 
-      <hr className="rule" />
-
-      {/* --------------------------------------------------- Principles */}
       <section>
         <div className="wrap">
           <div className="head">
-            <p className="eyebrow">What it refuses to do</p>
-            <h2 className="masthead">The promises</h2>
-            <p>
-              Some of these are engineering decisions and some are design ones. All of them are load-bearing,
-              and none of them are going to quietly change.
-            </p>
+            <h2>Learn to think like a pit wall</h2>
+            <p className="lede">Short guides to race strategy. Useful on Sunday, whatever you watch.</p>
           </div>
           <div className="grid two">
-            <div className="card">
-              <h3>Nothing will ever sell you an advantage</h3>
-              <p>
-                Whatever Chicane eventually costs, no version of it will sell development points, driver
-                upgrades, result re-rolls or penalty waivers. It is a settled decision, written down before
-                the price was.
-              </p>
-            </div>
-            <div className="card">
-              <h3>It works with the aeroplane mode on</h3>
-              <p>
-                The entire game runs on your device. Narration — when your iPhone supports it — comes from
-                Apple&apos;s on-device model, and the race never waits for it. No connection, no missing
-                features.
-              </p>
-            </div>
-            <div className="card">
-              <h3>It doesn&apos;t watch you play</h3>
-              <p>
-                No analytics, no tracking, no advertising identifier, no third-party SDKs. There is nothing
-                in the app that reports back, which is why the privacy policy is short.
-              </p>
-            </div>
-            <div className="card">
-              <h3>Every name in it is invented</h3>
-              <p>
-                Teams, drivers, circuits, sponsors — all fictional, deliberately, down to the circuit layouts,
-                which are generated from each track&apos;s own simulation parameters rather than traced from
-                anywhere real.
-              </p>
-            </div>
+            {guides.map((g) => (
+              <Link key={g.slug} className="card pictured" href={`/guides/${g.slug}/`}>
+                <Image src={`/art/guides/${g.art}.webp`} alt="" width={1280} height={720} />
+                <h3>{g.short}</h3>
+                <p>{g.line}</p>
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------- CTA */}
-      <section
-        style={{
-          borderTop: "1px solid var(--line)",
-          background: "var(--bg-deep)",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div className="halftone" aria-hidden style={{ ["--dot" as string]: "#ffffff0d" }} />
-        <div className="wrap" style={{ position: "relative", textAlign: "center" }}>
-          <h2 className="masthead" style={{ fontSize: "clamp(2.1rem, 5.5vw, 3.4rem)", marginBottom: 18 }}>
-            Not out yet
-          </h2>
-          <p style={{ color: "var(--text-dim)", maxWidth: "48ch", margin: "0 auto 30px" }}>
-            Chicane is finished enough to play a full career and not yet finished enough to sell. When it
-            reaches the App Store this page will say so — and if you want to be told, or want to ask
-            something before then, write to me.
-          </p>
-          <a className="btn" href={`mailto:${site.supportEmail}`}>
-            {site.supportEmail}
-          </a>
         </div>
       </section>
     </>
