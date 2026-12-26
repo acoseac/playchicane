@@ -154,3 +154,34 @@ details > p { padding: 0 20px 20px; margin: 0; color: var(--dim); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- The rules ---------------------------------------------------- */
+.rules { padding: clamp(48px, 7vw, 88px) 0; }
+.rules p { color: var(--dim); }
+.rules-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 96px); align-items: start; }
+.rules ol, .rule-list { list-style: none; padding: 0; margin: 32px 0 20px; }
+.points { display: flex; align-items: flex-end; gap: 6px; }
+.points li { flex: 1; display: grid; gap: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.points i { display: block; border-radius: 5px; background: var(--raised); }
+.points b { font-weight: 800; }
+.points span, .rounds span, .price span { color: var(--faint); font-size: 0.86rem; }
+.points .gold i { background: #fabd54; }
+.points .silver i { background: #f2f5fa; }
+.points .bronze i { background: #cc6e3d; }
+.rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rounds li { display: grid; text-align: center; padding: 22px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rounds b, .price b { font-family: var(--display); font-variation-settings: "wght" 850; font-size: 2.8rem; line-height: 1.05; }
+.rule-list { display: grid; gap: 14px; }
+.rule-list li { display: grid; grid-template-columns: 120px 1fr; gap: clamp(18px, 3vw, 36px); align-items: center; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rule-list p { margin: 6px 0 0; max-width: 62ch; }
+.rule-list small { color: var(--faint); font-size: 0.86rem; }
+.price { display: grid; text-align: center; }
+.price b { color: var(--danger); }
+.flag { width: 100%; height: auto; display: block; }
+.flag-blue { fill: var(--s2); }
+.flag-yellow { fill: #ffd61a; }
+.flag-red { fill: #ed1a14; }
+.flag-black-and-white { fill: #0b0b0c; }
+.flag-chequered { fill: var(--text); }
+@media (max-width: 860px) { .rules-pair { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .rule-list li { grid-template-columns: 74px 1fr; padding: 18px; } }

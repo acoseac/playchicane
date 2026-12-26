@@ -15,6 +15,7 @@ export default function Footer() {
           <nav aria-label="The game">
             <h2>The game</h2>
             <Link href="/how-it-plays/">How it plays</Link>
+            <Link href="/rules/">The rules</Link>
             <Link href="/circuits/">Circuits</Link>
             <Link href="/offline-racing-manager/">Playing offline</Link>
             <Link href="/press/">Press kit</Link>

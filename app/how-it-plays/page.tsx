@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
 
@@ -83,6 +84,9 @@ export default function HowItPlays() {
           </div>
           <div className="actions" style={{ marginTop: 48 }}>
             <GetTheGame href="/circuits/">See the circuits</GetTheGame>
+            <Link className="btn quiet" href="/rules/">
+              Read the rules
+            </Link>
           </div>
         </div>
       </section>
