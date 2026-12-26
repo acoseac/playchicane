@@ -4,7 +4,7 @@ export const spirit = "Our own championship’s rules, in the spirit of 1992.";
 
 export const points = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 export const pointsNote =
-  "Your fastest lap in the race is worth 1 more, if you finish in the first 10. Both drivers score for the team.";
+  "The fastest lap of the race is worth 1 more, if that driver finishes in the first 10. Both drivers score for the team.";
 
 export const rounds = [24, 16, 10];
 export const roundsNote =
@@ -16,7 +16,7 @@ export const flags: { flag: FlagName; name: string; title: string; text: string 
   { flag: "blue", name: "Blue flag", title: "A faster car is behind you", text: "It is a lap ahead. Let it by. Some drivers don’t, and some of those are punished." },
   { flag: "black-and-white", name: "Black-and-white flag", title: "Last warning", text: "You are cutting the corners. It is quicker, but carry on and you may be punished." },
   { flag: "yellow", name: "Yellow flag", title: "Danger. No overtaking", text: "Everybody slows down. After a big crash the safety car leads the queue, and lapped cars go round to the back." },
-  { flag: "red", name: "Red flag", title: "The race stops", text: "A big crash, or too much rain. You can change tyres. If three quarters are done in the rain, the result stands." },
+  { flag: "red", name: "Red flag", title: "The race stops", text: "A big crash, or too much rain. If it starts again, you can change tyres first. If rain stops it with three quarters done, the result stands." },
   { flag: "chequered", name: "Chequered flag", title: "The race is over", text: "Penalties that came too late are added now." },
 ];
 
