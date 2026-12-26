@@ -30,7 +30,7 @@ export default function Rules() {
               {points.map((value, i) => (
                 <li key={value} className={metals[i]}>
                   <b>{value}</b>
-                  <i style={{ height: 14 + value * 5 }} />
+                  <i style={{ height: 14 + value * 12.5 }} />
                   <span>{i + 1}</span>
                 </li>
               ))}

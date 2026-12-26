@@ -2,9 +2,9 @@
 export const promise = "The same rules for all twelve teams.";
 export const spirit = "Our own championship’s rules, in the spirit of 1992.";
 
-export const points = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+export const points = [10, 6, 4, 3, 2, 1];
 export const pointsNote =
-  "The fastest lap of the race is worth 1 more, if that driver finishes in the first 10. Both drivers score for the team.";
+  "Only the first 6 score. Both drivers score for the team.";
 
 export const rounds = [24, 16, 10];
 export const roundsNote =
