@@ -8,7 +8,7 @@ export default function Page() {
       slug="safety-car-strategy"
       answer="If you still need to stop and your tyres are not new, stop: behind the safety car everybody is slow, so the time you lose in the pits is much smaller. If you are leading on good tyres near the end, staying out can be the better call."
       shot="safetycar"
-      alt="Lap 10 of a race in Chicane. The safety car is on the circuit and the field is lined up behind it."
+      alt="Lap 16 of a race in Chicane. The safety car has just come out, and the cars are closing up behind it."
       inTheGame="In Chicane you often get a warning: a car is stuck in the gravel, and the safety car may come. Stop now, before everybody else, or wait and see? You have a few seconds."
     >
       <h2>Why a stop gets cheaper</h2>

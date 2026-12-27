@@ -16,7 +16,7 @@ const shots = [
   ["quali", "Qualifying"],
   ["setup", "The race plan"],
   ["factory", "The factory"],
-  ["home", "The garage"],
+  ["home", "The first screen"],
   ["evening", "After the race"],
   ["paper", "The paper on Monday"],
   ["road", "On the road"],
@@ -56,7 +56,7 @@ export default function Press() {
           <div>
             <Image
               src="/art/chicane-app-icon.webp"
-              alt="The Chicane app icon: a road curving past a red and white kerb."
+              alt="The Chicane app icon: a bend at night, a streak of light and a red and white kerb."
               width={560}
               height={560}
               style={{ borderRadius: 48, maxWidth: 220, marginBottom: 24 }}

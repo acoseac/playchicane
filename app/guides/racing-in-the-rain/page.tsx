@@ -14,7 +14,7 @@ export default function Page() {
       slug="racing-in-the-rain"
       answer="Slicks for a dry road, intermediates for a damp one, wets for heavy rain. Change when the road changes, not when the sky does, and try to do it on the same lap as a stop you had to make anyway."
       shot="road"
-      alt="On the road in Chicane. Next stop, the United Kingdom, with a 32 percent chance of rain."
+      alt="On the road in Chicane. Next stop, the United Kingdom, with a 30 percent chance of rain."
       inTheGame="In Chicane you see the rain coming, and you see which part of the circuit it reaches first. Your engineer has an opinion. So does your driver. You decide."
     >
       <h2>The three kinds of tyre</h2>

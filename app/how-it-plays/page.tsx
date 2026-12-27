@@ -21,7 +21,7 @@ const steps = [
     title: "Saturday: find a gap",
     text: "Three rounds, and the slowest go home. Go early on a dirty track, or late and hope nobody spins in front of you.",
     shot: "quali",
-    alt: "Qualifying in Chicane, with a driver nine hundredths of a second short.",
+    alt: "Qualifying in Chicane, with both of your drivers below the line.",
   },
   {
     title: "Sunday: hold your nerve",
@@ -33,7 +33,7 @@ const steps = [
     title: "Monday: open the paper",
     text: "Then it is back on the road. Read what they wrote, talk to a driver who is angry with you, find a sponsor, build a new wing.",
     shot: "paper",
-    alt: "Monday morning in Chicane: a newspaper, a lamp, a cup of coffee and a croissant.",
+    alt: "Monday morning in Chicane: the newspaper, and what happened to everybody else.",
   },
 ];
 

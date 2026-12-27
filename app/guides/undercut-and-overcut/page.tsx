@@ -43,7 +43,7 @@ export default function Page() {
       slug="undercut-and-overcut"
       answer="An undercut is stopping before the car in front, and using new tyres to get ahead while it is still on old ones. An overcut is the opposite: staying out longer, and getting ahead while the other car is slow after its stop."
       shot="callbox"
-      alt="A race in Chicane. A driver says on the radio that the tyres are gone and asks to stop. The map shows the place where the car would come back out."
+      alt="A race in Chicane. The engineer says there are four laps left in the tyres and wants to stop. The map shows the place where the car would come back out."
       inTheGame="In Chicane, the map draws where your car would come back out before you call it in. Undercut the car ahead, or leave your driver out and hope the tyres hold."
     >
       <h2>How the undercut works</h2>

@@ -21,12 +21,12 @@ const cars = [
 ];
 
 const shots = [
-  { shot: "home", title: "Your garage", line: "Pick up where you left off.", alt: "The first screen of Chicane: a racing car being repaired at night in a small garage." },
-  { shot: "quali", title: "Saturday", line: "Nine hundredths short. Again?", alt: "Qualifying. One of your drivers needs nine hundredths of a second to go through." },
+  { shot: "home", title: "Your team", line: "Pick up where you left off.", alt: "The first screen of Chicane: the team’s red trucks in a wet paddock, and people with umbrellas." },
+  { shot: "quali", title: "Saturday", line: "Half a second short. Again?", alt: "Qualifying. The ten fastest go through, and both of your drivers are below the line." },
   { shot: "lights", title: "Five red lights", line: "Hold your breath.", alt: "Five red start lights over the circuit." },
-  { shot: "race", title: "The race", line: "Two cars. Both yours.", alt: "The race: a 3D circuit through a city, and a panel for each of your two drivers." },
-  { shot: "evening", title: "That evening", line: "Your driver needs a cup of tea.", alt: "After the race: a mechanic sits by the covered car, and a driver tells you how it went." },
-  { shot: "paper", title: "Monday", line: "Somebody else is on the front page.", alt: "A newspaper on a table with coffee and a croissant." },
+  { shot: "race", title: "The race", line: "Two cars. Both yours.", alt: "The race: a 3D street circuit round a town, and a panel for each of your two drivers." },
+  { shot: "evening", title: "That evening", line: "The mechanics are still at it.", alt: "After the race: two mechanics at work behind the car, and a driver tells you how it went." },
+  { shot: "paper", title: "Monday", line: "Somebody else is on the front page.", alt: "Monday’s newspaper on a table. The winner is on the front page." },
   { shot: "factory", title: "The factory", line: "Turn the car. Then make it faster.", alt: "The factory: your car as a 3D model, with a new wing on the way." },
   { shot: "road", title: "The road", line: "Next stop, another country.", alt: "The team's trucks on the road to the next race." },
 ];
@@ -82,10 +82,10 @@ export default function Home() {
       <section>
         <div className="wrap split">
           <div>
-            <h2>“These tyres are gone.”</h2>
+            <h2>“Box this lap.”</h2>
             <p className="lede">
-              Your driver is eighth and wants to stop. The map shows where the car would come back out: fourteenth. You
-              have a few seconds.
+              Your driver is thirteenth, with four laps left in the tyres. The map shows where the car would come back out:
+              nineteenth. You have a few seconds.
             </p>
             <p className="lede">
               That is the whole game. You never touch the wheel. You make the calls, and then you live with them.
@@ -93,7 +93,7 @@ export default function Home() {
           </div>
           <Phone
             shot="callbox"
-            alt="A call during a race. The driver says: These tyres are gone. I’ve got nothing left, I need to box. Two answers: box now, or stay out."
+            alt="A call during a race. The engineer says: Four laps left on this set. Box this lap for hard. Two answers: box this lap, or stay out."
           />
         </div>
       </section>
