@@ -22,6 +22,7 @@ export const flags: { flag: FlagName; name: string; title: string; text: string 
 
 export const penalties = [
   { price: "10", unit: "seconds", title: "Stop and go", text: "For causing a crash, cutting corners, ignoring blue flags, a dangerous pit stop or a car outside the rules. The car stops in the pits and nobody may touch it. Too late for that? The seconds are added at the end." },
+  { price: "30", unit: "seconds", title: "One kind of dry tyre", text: "In a dry race you must use two. Your engineer warns you. Too late? The seconds are added at the end." },
   { price: "10", unit: "places", title: "One engine too many", text: "You start the next race further back." },
   { price: "5", unit: "places", title: "One gearbox too many", text: "You start the next race further back." },
   { price: "3", unit: "places", title: "Dangerous driving", text: "You start the next race further back." },
