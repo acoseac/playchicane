@@ -65,3 +65,8 @@ so not claimed: a price and a release date. Promised: no ads (owner, 25 December
 can buy will ever make a car faster, which is settled in the game's ADR 0004.
 
 No real racing series, team, driver or circuit is named anywhere, and neither is any other game.
+
+## Circuit pages
+
+The numbers in `lib/circuits.json` come from the game. After a change to a circuit there, run
+`python3 tools/circuits.py ~/dev/motorsport` and read `lib/circuit-words.ts` again: its sentences quote them.
