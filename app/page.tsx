@@ -65,7 +65,7 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-art">
-          <Image src="/art/hero.webp" alt="" width={1920} height={1080} priority />
+          <Image src="/art/hero.webp" alt="" width={1920} height={1080} priority decoding="sync" />
         </div>
         <div className="wrap hero-inner">
           <h1>You run the team.</h1>

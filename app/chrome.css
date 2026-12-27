@@ -47,7 +47,7 @@
 .rail figcaption { color: var(--dim); font-size: 1rem; text-align: center; text-wrap: balance; }
 .rail figcaption b { display: block; color: var(--text); font-size: 1.1rem; }
 
-/* --- The painted band --------------------------------------------- */
+/* --- The wide picture --------------------------------------------- */
 .band { position: relative; padding: 0; overflow: hidden; }
 .band > img { width: 100%; height: clamp(420px, 56vw, 720px); object-fit: cover; }
 .band-words { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 12, 0.72) 0%, transparent 60%, var(--bg) 100%); padding-top: clamp(48px, 7vw, 96px); }

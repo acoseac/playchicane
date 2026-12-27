@@ -69,7 +69,7 @@ export default function GuidePage({
       <section>
         <article className="wrap prose" style={{ maxWidth: "var(--page)" }}>
           <div className="prose">
-            <Image className="guide-art" src={`/art/guides/${g.art}.webp`} alt="" width={1280} height={720} priority />
+            <Image className="guide-art" src={`/art/guides/${g.art}.webp`} alt="" width={1280} height={720} priority decoding="sync" />
             <p className="short">{answer}</p>
             {children}
           </div>
