@@ -61,8 +61,39 @@
 .circuit p { color: var(--dim); font-size: 0.94rem; margin: 4px 0 0; }
 .circuit .date { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); font-size: 0.92rem; font-weight: 650; margin: 0; }
 
+/* The whole card opens the circuit, but only its name is the link. */
+.circuit h2 a { color: inherit; text-decoration: none; }
+.circuit h2 a::after { content: ""; position: absolute; inset: -400px -20px -20px; }
+.circuit:hover, .circuit:focus-within { border-color: rgba(255, 199, 51, 0.6); }
+
+/* --- One circuit --------------------------------------------------- */
+.track-head { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 64px); }
+.track-head > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.42; }
+.track-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 70%); }
+.track-head .wrap { position: relative; z-index: 1; }
+.track-head h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.track-head .crumbs, .track-head .crumbs a, .track-head .lede { color: var(--text); }
+.track { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.track .lap { max-height: 560px; }
+.track .facts { grid-template-columns: 1fr auto; font-size: 1.05rem; }
+.track .facts dt, .track .facts dd { padding: 11px 0; border-top: 1px solid var(--line); }
+.track .facts dd { font-weight: 650; text-align: right; }
+@media (max-width: 860px) { .track { grid-template-columns: 1fr; } }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; color: var(--dim); font-size: 0.92rem; }
+.key i { display: inline-block; width: 18px; height: 5px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+.lapchart { margin: 0 0 36px; }
+.lapchart h3 { margin-bottom: 14px; }
+.lapchart h3 span { color: var(--faint); font-family: var(--body); font-size: 0.86rem; font-weight: 500; letter-spacing: 0; margin-left: 8px; }
+.lapchart svg { display: block; width: 100%; height: auto; }
+.lapchart .narrow { display: none; }
+@media (max-width: 640px) { .lapchart .wide { display: none; } .lapchart .narrow { display: block; } }
+.scroll { overflow-x: auto; }
+.neighbours { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.neighbours small { color: var(--faint); font-size: 0.86rem; }
+.neighbours a:last-child { text-align: right; }
+
 .lap { width: 100%; height: auto; overflow: visible; }
-.lap circle { offset-rotate: 0deg; animation: lap linear infinite; }
+.lap circle:not(.still) { offset-rotate: 0deg; animation: lap linear infinite; }
 @keyframes lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
 .tyre { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 4px solid currentColor; border-radius: 50%; font-family: var(--display); font-weight: 800; font-size: 1rem; }

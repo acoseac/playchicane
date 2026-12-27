@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { circuits } from "@/lib/circuits";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
@@ -6,5 +7,6 @@ import { site } from "@/lib/site";
 const routes = ["/", "/how-it-plays/", "/rules/", "/circuits/", "/offline-racing-manager/", "/guides/", "/support/", "/press/", "/privacy/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...routes, ...guides.map((g) => `/guides/${g.slug}/`)].map((path) => ({ url: `${site.url}${path}` }));
+  const paths = [...routes, ...circuits.map((c) => `/circuits/${c.id}/`), ...guides.map((g) => `/guides/${g.slug}/`)];
+  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }
