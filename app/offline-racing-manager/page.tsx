@@ -60,7 +60,7 @@ export default function Offline() {
           </div>
           <Image
             src="/art/roads/italy.webp"
-            alt="A painting of a race truck on a road in Italy."
+            alt="Two red team trucks on a road between vineyards in Italy."
             width={540}
             height={960}
             style={{ borderRadius: 24, maxHeight: 620, objectFit: "cover", width: "100%" }}

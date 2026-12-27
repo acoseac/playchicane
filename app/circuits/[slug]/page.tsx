@@ -59,7 +59,7 @@ export default async function CircuitPage({ params }: Props) {
         }}
       />
       <header className="track-head">
-        <Image src={`/art/roads/${c.road}.webp`} alt="" width={540} height={960} priority />
+        <Image src={`/art/roads/wide/${c.road}.webp`} alt="" width={1080} height={960} priority />
         <div className="wrap">
           <p className="crumbs">
             <Link href="/circuits/">Circuits</Link>
