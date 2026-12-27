@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CircuitMap from "@/components/CircuitMap";
-import { circuits, day, passing, wear } from "@/lib/circuits";
+import { circuits, passing, wear } from "@/lib/circuits";
 
 export const metadata: Metadata = {
-  title: "The eighteen circuits of the 1992 season",
+  title: "The eighteen circuits of the season",
   description:
     "Every circuit in Chicane: Racing Manager, with its map, its laps, its weather and how hard it is to pass. Eighteen invented tracks in sixteen countries.",
   alternates: { canonical: "/circuits/" },
@@ -29,7 +29,7 @@ export default function Circuits() {
             <article className="circuit" key={c.id}>
               <Image src={`/art/roads/${c.road}.webp`} alt="" width={540} height={960} loading="lazy" />
               <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                <p className="date">{day(c.round)}</p>
+                <p className="date">Race {c.round}</p>
                 <div className="shape">
                   <CircuitMap points={c.points} ends={c.sectors} />
                 </div>

@@ -6,7 +6,7 @@ import CircuitMap from "@/components/CircuitMap";
 import GetTheGame from "@/components/GetTheGame";
 import JsonLd from "@/components/JsonLd";
 import LapChart from "@/components/LapChart";
-import { about, circuit, circuits, day, inCountry, lapTime, metres, passing, suits, wear } from "@/lib/circuits";
+import { about, circuit, circuits, inCountry, lapTime, metres, passing, suits, wear } from "@/lib/circuits";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -67,7 +67,7 @@ export default async function CircuitPage({ params }: Props) {
           <h1>{c.name}</h1>
           <p className="lede">{words.line}</p>
           <p style={{ margin: "14px 0 0" }}>
-            {c.country}. Race {c.round} of {circuits.length}, {day(c.round, true)}.
+            {c.country}. Race {c.round} of {circuits.length}.
           </p>
         </div>
       </header>
