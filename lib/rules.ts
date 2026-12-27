@@ -30,7 +30,7 @@ export const penalties = [
 ];
 
 export const car = [
-  { title: "4 engines, 5 gearboxes", text: "For each car, for the whole season. From the second season the teams can vote to change this." },
+  { title: "5 engines, 6 gearboxes", text: "For each car, for the whole season. From the second season the teams can vote to change this." },
   { title: "$53.3M to spend", text: "On making the car better. The same for every team." },
   { title: "Two kinds of dry tyre", text: "In a dry race, use at least two of soft, medium and hard." },
   { title: "No filling up", text: "The fuel you start with is all you have." },
