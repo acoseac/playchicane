@@ -6,7 +6,7 @@ import Phone from "@/components/Phone";
 export const metadata: Metadata = {
   title: "How it plays: a race weekend, step by step",
   description:
-    "Practice, qualifying, the race and the road to the next one. How a ten-minute race weekend works in Chicane, the racing team management game for iPhone.",
+    "Practice, qualifying, the race and the road to the next one. How a ten-minute race weekend works in Chicane, the racing team management game for iPhone and iPad.",
   alternates: { canonical: "/how-it-plays/" },
 };
 

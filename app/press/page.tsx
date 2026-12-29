@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const shots = [
   ["callbox", "A call during the race"],
+  ["team", "Picking a team"],
   ["race", "The race"],
   ["safetycar", "The safety car"],
   ["lights", "Five red lights"],
@@ -25,7 +26,7 @@ const shots = [
 const facts: [string, React.ReactNode][] = [
   ["Title", site.name],
   ["Made by", `${site.developer}, on their own`],
-  ["Platform", `iPhone, ${site.platform}`],
+  ["Platform", `iPhone and iPad, ${site.platform}`],
   ["Genre", "Racing team management"],
   ["Set in", "1992, in an invented championship"],
   ["Price", "Free"],
@@ -75,13 +76,13 @@ export default function Press() {
             <p className="short">It is 1992, you run a small racing team, and your driver says the tyres are gone.</p>
             <h2>In fifty words</h2>
             <p>
-              Chicane is a racing team management game for iPhone. You run two drivers over an eighteen-race season in 1992,
+              Chicane is a racing team management game for iPhone and iPad. You run two drivers over an eighteen-race season in 1992,
               build the car and make the calls live from the pit wall. A race weekend takes about ten minutes, works
               offline, and is different every time.
             </p>
             <h2>In a hundred words</h2>
             <p>
-              Chicane is a racing team management game built for a phone. You never drive. You choose tyres, call pit stops,
+              Chicane is a racing team management game built for iPhone, iPhone Duo and iPad. You never drive. You choose tyres, call pit stops,
               calm an angry driver and decide who is allowed to win. Rain can reach half the lap. A radio can die. A safety
               car can arrive one minute after you stopped.
             </p>

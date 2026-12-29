@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Support",
-  description: "Help with Chicane: Racing Manager for iPhone. Answers to common questions, and an address where a person writes back.",
+  description: "Help with Chicane: Racing Manager for iPhone and iPad. Answers to common questions, and an address where a person writes back.",
   alternates: { canonical: "/support/" },
 };
 
@@ -53,7 +53,7 @@ export default function Support() {
             </p>
             <h3 style={{ marginTop: 34 }}>If something broke</h3>
             <p>
-              Tell us what you were doing, which iPhone you have, and the version from the bottom of Settings. A picture of
+              Tell us what you were doing, which iPhone or iPad you have, and the version from the bottom of Settings. A picture of
               the screen helps a lot.
             </p>
             <p>

@@ -51,9 +51,9 @@ export default function Home() {
             url: `${site.url}/`,
             image: `${site.url}/og.png`,
             description:
-              "A racing team management game for iPhone, set in 1992. Run two drivers over an eighteen-race season, build the car and make the calls on race day.",
+              "A racing team management game for iPhone and iPad, set in 1992. Run two drivers over an eighteen-race season, build the car and make the calls on race day.",
             genre: ["Racing management", "Sports management", "Strategy"],
-            gamePlatform: "iPhone",
+            gamePlatform: ["iPhone", "iPad"],
             operatingSystem: site.platform,
             applicationCategory: "GameApplication",
             playMode: "SinglePlayer",
@@ -74,7 +74,7 @@ export default function Home() {
         <div className="wrap hero-inner">
           <h1>You run the team.</h1>
           <p className="lede">
-            It is 1992. You have two drivers, one car and eighteen races. A racing manager game for iPhone.
+            It is 1992. You have two drivers, one car and eighteen races. A racing manager game for iPhone and iPad.
           </p>
           <div className="actions">
             <GetTheGame href="/how-it-plays/">How it plays</GetTheGame>
@@ -119,6 +119,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap split flip">
+          <div>
+            <h2>Pick your team. Keep your job.</h2>
+            <p className="lede">
+              Take the favourites, or the last row of the grid, or start a team of your own. Eleven countries, eleven
+              workshops, and never the same money.
+            </p>
+            <p className="lede">
+              Your owners want a result. Give them a better one, and a bigger team may call. Miss it two years running, and
+              you are looking for work.
+            </p>
+          </div>
+          <Phone shot="team" alt="Picking a team: each card shows a workshop, a badge, and how much speed and money come with it." />
+        </div>
+      </section>
+
       <section className="band">
         <Image src="/art/road-wide.webp" alt="Two red race trucks on a mountain road at dusk." width={1920} height={1080} />
         <div className="band-words">
@@ -151,10 +168,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="head">
+            <h2>A bigger pit wall</h2>
+            <p className="lede">
+              On an iPad you see the whole circuit, the order and both cars at once. An iPhone Duo does it open, closed, or
+              standing on the table.
+            </p>
+          </div>
+          <Image
+            src="/screenshots/ipad.webp"
+            alt="A race on an iPad: the 3D circuit, a call from the engineer and both cars on one screen."
+            width={1600}
+            height={1200}
+            style={{ borderRadius: "clamp(8px, 2vw, 24px)", width: "100%", height: "auto", border: "1px solid var(--line, #2c2c2f)" }}
+          />
+        </div>
+      </section>
+
       <section style={{ background: "var(--bg-deep)" }}>
         <div className="wrap split">
           <div>
-            <h2>Yours, on your phone</h2>
+            <h2>Yours, wherever you are</h2>
             <p className="lede">
               No ads. Plays offline, with no account. It does not collect anything about you. Nothing you can buy
               will ever make your car faster.

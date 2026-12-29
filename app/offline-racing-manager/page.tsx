@@ -5,7 +5,7 @@ import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
 
 export const metadata: Metadata = {
-  title: "An offline racing manager game for iPhone",
+  title: "An offline racing manager game for iPhone and iPad",
   description:
     "Chicane is a racing manager game you can play with no internet: on a plane, on a train, in a tunnel. No ads, no account, a whole race weekend in about ten minutes, set in 1992.",
   alternates: { canonical: "/offline-racing-manager/" },
@@ -18,7 +18,7 @@ export default function Offline() {
         <div className="wrap">
           <h1>A racing manager you can play offline</h1>
           <p className="lede">
-            On a plane, on a train, or somewhere with no signal. The whole game is on your iPhone: every race, every season.
+            On a plane, on a train, or somewhere with no signal. The whole game is on your iPhone or iPad: every race, every season.
           </p>
         </div>
       </header>
@@ -32,7 +32,7 @@ export default function Offline() {
             </p>
             <h2>No account</h2>
             <p>
-              Open it and name your team. There is no sign-up and no password, and the game{" "}
+              Open it and pick your team. There is no sign-up and no password, and the game{" "}
               <Link href="/privacy/">collects nothing about you</Link>.
             </p>
             <h2>No ads</h2>
