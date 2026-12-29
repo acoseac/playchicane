@@ -25,7 +25,7 @@ const shots = [
   { shot: "home", title: "Your team", line: "Pick up where you left off.", alt: "The first screen of Chicane: the team’s red trucks in a wet paddock, and people with umbrellas." },
   { shot: "quali", title: "Saturday", line: "Half a second short. Again?", alt: "Qualifying. The ten fastest go through, and both of your drivers are below the line." },
   { shot: "lights", title: "Five red lights", line: "Hold your breath.", alt: "Five red start lights over the circuit." },
-  { shot: "race", title: "The race", line: "Two cars. Both yours.", alt: "The race: a 3D street circuit round a town, and a panel for each of your two drivers." },
+  { shot: "safetycar", title: "The race", line: "Two cars. Both yours. One has no radio.", alt: "The race behind the safety car: a 3D street circuit round a town, and a panel for each of your two drivers. One panel shows a pit board, because the radio is dead." },
   { shot: "evening", title: "That evening", line: "The mechanics are still at it.", alt: "After the race: two mechanics at work behind the car, and a driver tells you how it went." },
   { shot: "paper", title: "Monday", line: "Somebody else is on the front page.", alt: "Monday’s newspaper on a table. The winner is on the front page." },
   { shot: "factory", title: "The factory", line: "Turn the car. Then make it faster.", alt: "The factory: your car as a 3D model, with a new wing on the way." },
@@ -75,7 +75,7 @@ export default function Home() {
         <div className="wrap hero-inner">
           <h1>You run the team.</h1>
           <p className="lede">
-            It is 1992. You have two drivers, one car and eighteen races. A racing manager game for iPhone and iPad.
+            It is 1992. You have two drivers, two cars and eighteen races. A racing manager game for iPhone and iPad.
           </p>
           <div className="actions">
             <GetTheGame href="/how-it-plays/">How it plays</GetTheGame>
@@ -89,8 +89,8 @@ export default function Home() {
           <div>
             <h2>“Box this lap.”</h2>
             <p className="lede">
-              Your driver is thirteenth, with five laps left in the tyres. The map shows where the car would come back out:
-              eighteenth. You have a few seconds.
+              That is how you tell a driver to stop for new tyres. Yours is thirteenth, with five laps left in the old ones.
+              The map shows where the car would come back out: eighteenth. You have a few seconds.
             </p>
             <p className="lede">
               That is the whole game. You never touch the wheel. You make the calls, and then you live with them.
@@ -167,7 +167,10 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <CircuitMap points={lap.points} cars={cars} label={`${lap.name}, ${lap.country}, with six cars lapping it`} />
+          <figure className="lap-figure">
+            <CircuitMap points={lap.points} cars={cars} label={`${lap.name}, ${lap.country}, with six cars lapping it`} />
+            <figcaption>{lap.name}. The gold dots are your two cars.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -180,28 +183,37 @@ export default function Home() {
               standing on the table.
             </p>
           </div>
-          <Image
-            src="/screenshots/ipad.webp"
-            alt="A race on an iPad: the 3D circuit, a call from the engineer and both cars on one screen."
-            width={1600}
-            height={1200}
-            className="screen"
-          />
-          <div className="duo">
+          <figure className="device">
             <Image
-              src="/screenshots/duo-open.webp"
-              alt="The race on an open iPhone Duo: the circuit fills the screen, with both cars underneath."
+              src="/screenshots/ipad.webp"
+              alt="A race on an iPad: the 3D circuit, a call from the engineer and both cars on one screen."
               width={1600}
-              height={1126}
+              height={1200}
               className="screen"
             />
-            <Image
-              src="/screenshots/duo-closed.webp"
-              alt="The same race on a closed iPhone Duo, with the controls down one side."
-              width={724}
-              height={1053}
-              className="screen"
-            />
+            <figcaption>iPad</figcaption>
+          </figure>
+          <div className="duo">
+            <figure className="device">
+              <Image
+                src="/screenshots/duo-open.webp"
+                alt="The race on an open iPhone Duo: the circuit fills the screen, with both cars underneath."
+                width={1600}
+                height={1126}
+                className="screen"
+              />
+              <figcaption>iPhone Duo, open</figcaption>
+            </figure>
+            <figure className="device">
+              <Image
+                src="/screenshots/duo-closed.webp"
+                alt="The same race on a closed iPhone Duo, with the controls down one side."
+                width={724}
+                height={1053}
+                className="screen"
+              />
+              <figcaption>iPhone Duo, closed</figcaption>
+            </figure>
           </div>
         </div>
       </section>

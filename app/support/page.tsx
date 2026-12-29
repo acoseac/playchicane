@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { questions } from "@/lib/help";
 import { site } from "@/lib/site";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "Support",
   description: "Help with Chicane: Racing Manager for iPhone and iPad. Answers to common questions, and an address where a person writes back.",
-  alternates: { canonical: "/support/" },
-};
+  url: "/support/",
+});
 
 export default function Support() {
   return (

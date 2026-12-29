@@ -30,7 +30,7 @@ function Mark({ habit, mark }: { habit: string; mark: number }) {
     const shown = face % 2 ? [0] : [];
     for (let pair = 1; pair < face; pair += 2) shown.push(pair, pair + 1);
     return (
-      <svg viewBox="0 0 40 40" width="44" role="img" aria-label={`The dice shows ${face}`}>
+      <svg viewBox="0 0 40 40" width="44" height="44" role="img" aria-label={`The dice shows ${face}`}>
         <rect x="1" y="1" width="38" height="38" rx="8" fill="currentColor" />
         {shown.map((i) => (
           <circle key={i} cx={spots[i][0] * 10} cy={spots[i][1] * 10} r="3.6" fill="var(--newsprint)" />
@@ -41,7 +41,7 @@ function Mark({ habit, mark }: { habit: string; mark: number }) {
   if (habit === "light") {
     const lit = mark <= 2 ? 2 : mark === 3 ? 1 : 0;
     return (
-      <svg viewBox="0 0 22 56" width="22" role="img" aria-label={`The light is ${["red", "amber", "green"][lit]}`}>
+      <svg viewBox="0 0 22 56" width="22" height="56" role="img" aria-label={`The light is ${["red", "amber", "green"][lit]}`}>
         <rect width="22" height="56" rx="6" fill="currentColor" />
         {["#e64033", "#f5b833", "#4dbf5c"].map((c, i) => (
           <circle key={c} cx="11" cy={11 + i * 17} r="6.5" fill={i === lit ? c : "#4a4742"} />
@@ -51,7 +51,7 @@ function Mark({ habit, mark }: { habit: string; mark: number }) {
   }
   if (habit === "upDown") {
     return (
-      <svg viewBox="0 0 24 24" width="32" aria-hidden style={{ transform: mark > 3 ? "rotate(180deg)" : undefined }}>
+      <svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label={mark > 3 ? "Going down" : "Going up"} style={{ transform: mark > 3 ? "rotate(180deg)" : undefined }}>
         <path d="M12 3 L12 21 M4 11 L12 3 L20 11" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );

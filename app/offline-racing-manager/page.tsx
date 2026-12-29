@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "An offline racing manager game for iPhone and iPad",
   description:
     "Chicane is a racing manager game you can play with no internet: on a plane, on a train, in a tunnel. No ads, no account, a whole race weekend in about ten minutes, set in 1992.",
-  alternates: { canonical: "/offline-racing-manager/" },
-};
+  url: "/offline-racing-manager/",
+});
 
 export default function Offline() {
   return (

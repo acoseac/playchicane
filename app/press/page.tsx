@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Film from "@/components/Film";
 import { site } from "@/lib/site";
 import { teams } from "@/lib/teams";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "Press kit",
   description: "Facts, descriptions, screenshots and artwork for Chicane: Racing Manager. Free to use when you write about the game.",
-  alternates: { canonical: "/press/" },
-};
+  url: "/press/",
+});
 
 const shots = [
   ["callbox", "A call during the race"],

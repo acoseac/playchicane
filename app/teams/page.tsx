@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Bars from "@/components/Bars";
 import GetTheGame from "@/components/GetTheGame";
 import { aboutTeam, teams } from "@/lib/teams";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "The eleven teams you can run",
   description:
     "Every team in Chicane: Racing Manager: where it works, who drives, how much money it has and what the owners want from you. Or start your own.",
-  alternates: { canonical: "/teams/" },
-};
+  url: "/teams/",
+});
 
 export default function Teams() {
   return (
@@ -26,10 +26,10 @@ export default function Teams() {
       </header>
       <section>
         <div className="wrap teams">
-          {teams.map((t) => (
+          {teams.map((t, i) => (
             <article className="team" key={t.id}>
               <div className="team-photo" style={{ borderColor: t.colour }}>
-                <Image src={`/art/teams/${t.id}-small.webp`} alt="" width={760} height={428} loading="lazy" />
+                <Image src={`/art/teams/${t.id}-small.webp`} alt="" width={760} height={428} loading={i < 3 ? "eager" : "lazy"} />
                 <Image className="badge" src={`/art/teams/${t.id}-badge.svg`} alt="" width={64} height={64} unoptimized />
               </div>
               <div className="team-words">

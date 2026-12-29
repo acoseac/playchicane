@@ -72,6 +72,9 @@ for (const t of pack.teams) {
   });
   await photo(t.id, id);
   copyFileSync(`${assets}/Badges/badge-${t.id}.imageset/badge-${t.id}.svg`, `public/art/teams/${id}-badge.svg`);
+  // What a shared link shows. A JPEG: not every app that previews links reads WebP.
+  const badge = await sharp(`public/art/teams/${id}-badge.svg`, { density: 300 }).resize(250, 250, { fit: "contain", background: "#0000" }).png().toBuffer();
+  await sharp(`${assets}/Places/hq-${t.id}.imageset/hq-${t.id}.jpg`).resize(1200, 630).composite([{ input: badge, left: 60, top: 320 }]).jpeg({ quality: 82 }).toFile(`public/art/teams/${id}-share.jpg`);
   for (const d of t.driverIDs) await sharp(`${assets}/Portraits/portrait-${d}.imageset/portrait-${d}.jpg`).resize(480).webp({ quality: 80 }).toFile(`public/art/drivers/${d}.webp`);
 }
 await photo("player", "your-own");

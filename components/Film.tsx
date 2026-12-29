@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /**
  * The game being played, in a phone. Silent. It starts when it comes into view,
@@ -11,17 +11,19 @@ export default function Film({ label }: { label: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const wasStopped = useRef(false);
   const [isPlaying, setPlaying] = useState(false);
+  const words = useId();
 
   useEffect(() => {
     const film = video.current;
     const link = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!film || link?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!film) return;
+    const waits = link?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches;
     const watch = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) film.pause();
-        else if (!wasStopped.current) film.play().catch(() => {});
+        else if (!waits && !wasStopped.current) film.play().catch(() => {});
       },
-      { threshold: 0.4 },
+      { threshold: 0.2 },
     );
     watch.observe(film);
     return () => watch.disconnect();
@@ -36,25 +38,31 @@ export default function Film({ label }: { label: string }) {
   }
 
   return (
-    <div className="phone film">
-      <video
-        ref={video}
-        src="/film/chicane.mp4"
-        poster="/film/chicane.webp"
-        width={640}
-        height={1390}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-label={label}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
-      <button type="button" onClick={press} aria-label={isPlaying ? "Pause the film" : "Play the film"}>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+    <div>
+      <div className="phone film">
+        <video
+          ref={video}
+          src="/film/chicane.mp4"
+          poster="/film/chicane.webp"
+          width={640}
+          height={1390}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        />
+      </div>
+      <p className="unseen" id={words}>
+        {label}
+      </p>
+      <button type="button" className="film-button" onClick={press} aria-describedby={words}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
           {isPlaying ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4l13 8-13 8z" />}
         </svg>
+        {isPlaying ? "Pause the film" : "Play the film"}
       </button>
     </div>
   );

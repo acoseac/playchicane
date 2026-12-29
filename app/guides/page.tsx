@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { guides } from "@/lib/guides";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "Race strategy guides",
   description:
     "Race strategy in plain words: undercut and overcut, when to pit, tyres in the rain, and what to do behind the safety car.",
-  alternates: { canonical: "/guides/" },
-};
+  url: "/guides/",
+});
 
 export default function Guides() {
   return (

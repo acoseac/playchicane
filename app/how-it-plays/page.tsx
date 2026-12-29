@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "How it plays: a race weekend, step by step",
   description:
     "Practice, qualifying, the race and the road to the next one. How a ten-minute race weekend works in Chicane, the racing team management game for iPhone and iPad.",
-  alternates: { canonical: "/how-it-plays/" },
-};
+  url: "/how-it-plays/",
+});
 
 const steps = [
   {
     title: "Friday: find the car",
-    text: "Your driver tells you what the car does wrong. You pick a fix and send them out again. Three tries.",
-    shot: "factory",
-    alt: "The factory in Chicane, with the car as a 3D model.",
+    text: "Your driver tells you what the car does wrong. You pick a fix and send them out again. Three tries. Then you choose the tyres.",
+    shot: "setup",
+    alt: "The race plan in Chicane: the circuit, three tyres to choose from, the lap to stop on, and practice.",
   },
   {
     title: "Saturday: find a gap",
@@ -26,8 +26,8 @@ const steps = [
   {
     title: "Sunday: hold your nerve",
     text: "You set the pace, call the stops and tell your drivers what to do. They do not always like it. When something happens, a card comes up and the clock starts.",
-    shot: "race",
-    alt: "A race in Chicane: a 3D circuit and two driver panels.",
+    shot: "callbox",
+    alt: "A call during a race in Chicane: box this lap, or stay out, with seven seconds left to answer.",
   },
   {
     title: "Monday: open the paper",

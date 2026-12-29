@@ -7,6 +7,7 @@ import GetTheGame from "@/components/GetTheGame";
 import HomePaper from "@/components/HomePaper";
 import JsonLd from "@/components/JsonLd";
 import { circuit, inCountry } from "@/lib/circuits";
+import { page } from "@/lib/page";
 import { site } from "@/lib/site";
 import { aboutTeam, team, teams } from "@/lib/teams";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${t.name}: drivers, workshop and what the job asks`;
   const description = `${aboutTeam(t).line} ${t.name}, from ${inCountry(t.country)}, with ${t.drivers[0].name} and ${t.drivers[1].name}. An invented team you can run in ${site.name}.`;
   const url = `/teams/${t.id}/`;
-  return { title, description, alternates: { canonical: url }, openGraph: { type: "article", title, description, url }, twitter: { card: "summary_large_image", title, description } };
+  return page({ title, description, url, image: `/art/teams/${t.id}-share.jpg`, type: "article" });
 }
 
 const titles = (n: number) => (n === 0 ? "None yet" : `${n}`);
@@ -132,19 +133,23 @@ export default async function TeamPage({ params }: Props) {
         <div className="wrap">
           <h2>Take the job</h2>
           <p className="lede">
-            {t.name}, its drivers and its paper are invented, like everything in {site.name}. The desk is real enough.
+            {t.titles.teams === 0 && `${t.name} have never won the team title. `}The owners want one thing:{" "}
+            {t.asked.replace(/^./, (l) => l.toLowerCase())}.
           </p>
-          <div className="actions" style={{ marginBottom: 56 }}>
+          <div className="actions">
             <GetTheGame href="/how-it-plays/">See the game</GetTheGame>
           </div>
+          <p className="soon" style={{ marginBottom: 56 }}>
+            Free. No adverts. {t.name}, its drivers and its paper are invented.
+          </p>
           <nav className="neighbours" aria-label="Other teams">
             <Link className="card" href={`/teams/${before.id}/`}>
               <small>{before.country}</small>
-              <h3>{before.name}</h3>
+              <h3>← {before.name}</h3>
             </Link>
             <Link className="card" href={`/teams/${after.id}/`}>
               <small>{after.country}</small>
-              <h3>{after.name}</h3>
+              <h3>{after.name} →</h3>
             </Link>
           </nav>
         </div>

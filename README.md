@@ -81,6 +81,6 @@ The numbers in `lib/circuits.json` come from the game. After a change to a circu
 
 ## Team pages
 
-`node tools/teams.mjs ~/dev/motorsport` makes `lib/teams.json`, the workshops, badges and portraits from the game, with one
+`node tools/teams.mjs ~/dev/motorsport` makes `lib/teams.json`, the workshops, badges, portraits and share pictures from the game, with one
 real story from each team's newspaper. It stops if the game no longer prints that story. Our own sentences are in `lib/team-words.ts`:
 read them again after a run.

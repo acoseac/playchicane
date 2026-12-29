@@ -8,9 +8,10 @@ export default function Bars({ speed, money }: { speed: number; money: number })
       ].map(([name, value]) => (
         <div key={name}>
           <dt>{name}</dt>
-          <dd aria-label={`${value} out of 5`}>
+          <dd>
+            <span className="unseen">{value} out of 5</span>
             {[1, 2, 3, 4, 5].map((step) => (
-              <i key={step} className={step <= value ? "on" : undefined} />
+              <i key={step} aria-hidden className={step <= value ? "on" : undefined} />
             ))}
           </dd>
         </div>

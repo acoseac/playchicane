@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Flag from "@/components/Flag";
 import { car, flags, penalties, points, pointsNote, promise, rounds, roundsNote, spirit } from "@/lib/rules";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "The rules: points, flags and penalties",
   description:
     "The rules of the championship in Chicane: Racing Manager on one page. Points, qualifying, what each flag means and what a mistake costs.",
-  alternates: { canonical: "/rules/" },
-};
+  url: "/rules/",
+});
 
 const metals = ["gold", "silver", "bronze"];
 

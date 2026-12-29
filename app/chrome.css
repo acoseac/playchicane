@@ -43,9 +43,9 @@
 .phone { margin: 0 auto; width: 100%; max-width: 330px; border-radius: 52px; padding: 9px; background: #2b2b2e; box-shadow: 0 50px 90px -40px #000, inset 0 0 0 1px #48484d; }
 .phone img, .phone video { border-radius: 44px; }
 .film { position: relative; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 1390; background: var(--bg); }
-.film button { position: absolute; right: -8px; bottom: -8px; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); color: var(--text); cursor: pointer; }
-.film button:hover { color: var(--gold); }
+.film video { display: block; clip-path: inset(0 round 44px); width: 100%; height: auto; aspect-ratio: 640 / 1390; background: var(--bg); }
+.film-button { display: flex; align-items: center; gap: 10px; margin: 18px auto 0; padding: 10px 18px; border: 0; border-radius: 999px; background: none; color: var(--dim); font: inherit; font-size: 0.95rem; font-weight: 650; cursor: pointer; }
+.film-button:hover { color: var(--gold); }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(290px, 74vw); gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px max(24px, calc((100vw - var(--page)) / 2 + 24px)) 30px; scrollbar-width: thin; scrollbar-color: var(--raised) transparent; }
 .rail figure { margin: 0; scroll-snap-align: center; }
 .rail figcaption { color: var(--dim); font-size: 1rem; text-align: center; text-wrap: balance; }
@@ -118,12 +118,13 @@
 
 /* --- Teams --------------------------------------------------------- */
 .teams { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.team { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.team { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .team:has(a):hover, .team:focus-within { border-color: rgba(255, 199, 51, 0.6); }
 .team-photo { position: relative; border-bottom: 5px solid; }
 .team-photo > img:first-child { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .team-photo .badge { position: absolute; right: 14px; bottom: 12px; width: 64px; height: 64px; }
-.team-words { padding: 20px 22px 24px; }
+.team-words { flex: 1; display: flex; flex-direction: column; padding: 20px 22px 24px; }
+.team-words .bars { margin-top: auto; padding-top: 18px; width: 100%; }
 .team-words h2 { font-size: 1.35rem; line-height: 1.2; }
 .team-words h2 a { color: inherit; text-decoration: none; }
 .team-words h2 a::after { content: ""; position: absolute; inset: 0; }
@@ -135,6 +136,7 @@
 .bars dd { display: flex; gap: 5px; margin: 0; }
 .bars i { width: 24px; height: 7px; border-radius: 4px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
 .bars i.on { background: var(--text); }
+@media (forced-colors: active) { .bars i { forced-color-adjust: none; } }
 .track-head .crumbs a { text-shadow: 0 1px 8px rgb(0 0 0 / 0.9); }
 .track-head .badge { width: 104px; height: 104px; margin-bottom: 20px; }
 .team-facts dd { font-weight: 650; }
@@ -166,8 +168,14 @@
 .screen { width: 100%; height: auto; border-radius: clamp(8px, 2vw, 24px); border: 1px solid var(--line); }
 /* An open screen and a closed one, as tall as each other. */
 .duo { display: grid; grid-template-columns: 1421fr 688fr; gap: 18px; margin-top: 18px; }
+@media (max-width: 640px) { .duo { grid-template-columns: 1fr; } .duo .device:last-child img { max-width: 300px; margin: 0 auto; } }
+.device, .lap-figure { margin: 0; }
+.device figcaption, .lap-figure figcaption { margin-top: 10px; color: var(--faint); font-size: 0.92rem; text-align: center; }
 .wide-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 26px; }
 .wide-shots figure { margin: 0; }
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 26px; }
 .badges figure { margin: 0; text-align: center; }
 .badges img { width: 84px; height: 84px; margin: 0 auto; }
+
+/* Read out, not shown. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

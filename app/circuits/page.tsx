@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CircuitMap from "@/components/CircuitMap";
 import { circuits, passing, wear } from "@/lib/circuits";
+import { page } from "@/lib/page";
 
-export const metadata: Metadata = {
+export const metadata = page({
   title: "The eighteen circuits of the season",
   description:
     "Every circuit in Chicane: Racing Manager, with its map, its laps, its weather and how hard it is to pass. Eighteen invented tracks in sixteen countries.",
-  alternates: { canonical: "/circuits/" },
-};
+  url: "/circuits/",
+});
 
 export default function Circuits() {
   return (
