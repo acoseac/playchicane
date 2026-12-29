@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import StoreBar from "@/components/StoreBar";
 import { site } from "@/lib/site";
 import "./globals.css";
 import "./chrome.css";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <StoreBar />
       </body>
     </html>
   );

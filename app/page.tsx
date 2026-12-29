@@ -1,25 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import CircuitMap from "@/components/CircuitMap";
-import Film from "@/components/Film";
 import GetTheGame from "@/components/GetTheGame";
 import JsonLd from "@/components/JsonLd";
+import Moments from "@/components/Moments";
 import Phone from "@/components/Phone";
-import circuits from "@/lib/circuits.json";
+import YourCall from "@/components/YourCall";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const cars = [
-  { colour: "var(--gold)", seconds: 17, at: 0.31 },
-  { colour: "var(--gold)", seconds: 17.6, at: 0.2 },
-  { colour: "#fff", seconds: 16.8, at: 0.42 },
-  { colour: "#fff", seconds: 17.2, at: 0.36 },
-  { colour: "#fff", seconds: 17.9, at: 0.12 },
-  { colour: "#fff", seconds: 18.1, at: 0.05 },
-];
 
 const shots = [
   { shot: "home", title: "Your team", line: "Pick up where you left off.", alt: "The first screen of Chicane: the team’s red trucks in a wet paddock, and people with umbrellas." },
@@ -33,7 +23,6 @@ const shots = [
 ];
 
 export default function Home() {
-  const lap = circuits.find((c) => c.id === "drakemoor")!;
   return (
     <>
       <JsonLd
@@ -90,13 +79,11 @@ export default function Home() {
             <h2>“Box this lap.”</h2>
             <p className="lede">
               That is how you tell a driver to stop for new tyres. Yours is thirteenth, with five laps left in the old ones.
-              The map shows where the car would come back out: eighteenth. You have a few seconds.
+              The map shows where the car would come back out: eighteenth.
             </p>
-            <p className="lede">
-              That is the whole game. You never touch the wheel. You make the calls, and then you live with them.
-            </p>
+            <p className="lede">You never touch the wheel. You make the call, and then you live with it. Try one.</p>
           </div>
-          <Film label="The game being played: the engineer calls the car in, it stops for tyres, the safety car comes out, the paper on Monday, the car in the factory, and five red lights." />
+          <YourCall />
         </div>
       </section>
 
@@ -167,10 +154,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <figure className="lap-figure">
-            <CircuitMap points={lap.points} cars={cars} label={`${lap.name}, ${lap.country}, with six cars lapping it`} />
-            <figcaption>{lap.name}. The gold dots are your two cars.</figcaption>
-          </figure>
+          <Moments />
         </div>
       </section>
 

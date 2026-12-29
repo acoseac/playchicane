@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Film from "@/components/Film";
 import GetTheGame from "@/components/GetTheGame";
 import Phone from "@/components/Phone";
 import { page } from "@/lib/page";
@@ -48,9 +49,20 @@ export default function HowItPlays() {
           </p>
         </div>
       </header>
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap split">
+          <div>
+            <h2>See it in half a minute</h2>
+            <p className="lede">
+              A call and a pit stop. A safety car. The newspaper on Monday, the car in the factory, and five red lights.
+            </p>
+          </div>
+          <Film label="The game being played: the engineer calls the car in, it stops for tyres, the safety car comes out, the paper on Monday, the car in the factory, and five red lights." />
+        </div>
+      </section>
       {steps.map((s, i) => (
-        <section key={s.title} style={i ? { paddingTop: 0 } : undefined}>
-          <div className={i % 2 ? "wrap split flip" : "wrap split"}>
+        <section key={s.title} style={{ paddingTop: 0 }}>
+          <div className={i % 2 === 0 ? "wrap split flip" : "wrap split"}>
             <div>
               <h2>{s.title}</h2>
               <p className="lede">{s.text}</p>

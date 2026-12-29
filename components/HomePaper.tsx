@@ -1,22 +1,38 @@
+"use client";
+
+import { useState } from "react";
 import type { Team } from "@/lib/teams";
 
-/** A team's own newspaper, as the game prints it (HomePaperCard). Each gives its mark in its own way. */
+/** A team's own newspaper, as the game prints it (HomePaperCard), after a good Sunday or a bad one. Each paper gives its mark in its own way. */
 export default function HomePaper({ paper }: { paper: Team["paper"] }) {
-  const lines = paper.habit === "heroAndFault" ? paper.extra.split(/ (?=Fault:)/) : [paper.extra];
+  const [day, setDay] = useState<"good" | "bad">("good");
+  const story = paper[day];
+  const lines = paper.habit === "heroAndFault" ? story.extra.split(/ (?=Fault:)/) : [story.extra];
   return (
-    <article className={`home-paper ${paper.habit}`}>
-      <p className="masthead">{paper.name}</p>
-      <h3>{paper.headline}</h3>
-      <p>{paper.body}</p>
-      <div className="verdict">
-        <Mark habit={paper.habit} mark={paper.mark} />
-        <p>
-          {lines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
+    <div>
+      <div className="pills" role="group" aria-label="Which Sunday">
+        {(["good", "bad"] as const).map((d) => (
+          <button key={d} type="button" aria-pressed={d === day} onClick={() => setDay(d)}>
+            {d === "good" ? "Good Sunday" : "Bad Sunday"}
+          </button>
+        ))}
       </div>
-    </article>
+      <div aria-live="polite">
+        <article key={day} className={`home-paper ${paper.habit}`}>
+          <p className="masthead">{paper.name}</p>
+          <h3>{story.headline}</h3>
+          <p>{story.body}</p>
+          <div className="verdict">
+            <Mark habit={paper.habit} mark={story.mark} />
+            <p>
+              {lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
   );
 }
 

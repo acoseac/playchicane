@@ -45,8 +45,16 @@ home through a temporary redirect in `next.config.ts`, and its pages are in git 
 
 `public/film/chicane.mp4` is 1.1 being played in an iPhone 17 Pro simulator: 33 seconds, no sound, about
 4 MB. `chicane.webp` is its first picture. `components/Film.tsx` plays it only in view, and never by itself for
-a reader who asked for less motion or less data. The home page's words beside it quote the first call, so
-change both together.
+a reader who asked for less motion or less data. It is on
+"How it plays" and in the press kit.
+
+## The call and the clips
+
+`components/YourCall.tsx` is one race in the game, recorded from the same lap with each answer. The clock is the
+one in the recording. When it runs out the car comes in, because the stop was in the plan and the game's button says "If you wait".
+`components/Moments.tsx` is three more races. What is said about all of them is in `lib/clips.ts`: every place and lap there is in the
+recordings or was read from the same race played to the end, so after a new recording write it again. The two invisible buttons over
+the phone sit on the ones in the picture (`.call-tap` in `app/chrome.css`).
 
 ## Screenshots
 
@@ -83,4 +91,10 @@ The numbers in `lib/circuits.json` come from the game. After a change to a circu
 
 `node tools/teams.mjs ~/dev/motorsport` makes `lib/teams.json`, the workshops, badges, portraits and share pictures from the game, with one
 real story from each team's newspaper. It stops if the game no longer prints that story. Our own sentences are in `lib/team-words.ts`:
-read them again after a run.
+read them again after a run. Each paper has a good Sunday and a bad one; the outcome of the story decides its mark, as in the game.
+`node tools/cars.mjs` makes the cars from screenshots of the game: how to take them is in the file.
+
+## The way to the App Store
+
+`components/StoreBar.tsx` shows once the page's own button has scrolled away, and not on the support, privacy and press pages.
+It stores nothing. On a computer it is `public/art/app-store-qr.svg`, which holds the address in `lib/site.ts`: make both again together.

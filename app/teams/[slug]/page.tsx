@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const titles = (n: number) => (n === 0 ? "None yet" : `${n}`);
 
+const ordinal = (n: number) => `${n}${["st", "nd", "rd"][n - 1] ?? "th"}`;
+
 export default async function TeamPage({ params }: Props) {
   const t = team((await params).slug);
   if (!t) notFound();
@@ -49,6 +51,12 @@ export default async function TeamPage({ params }: Props) {
         </Link>
       )),
     ],
+  ];
+  const ranks: [string, number][] = [
+    ["In the corners", t.car.corners],
+    ["On the straights", t.car.straights],
+    ["Not breaking down", t.car.lasting],
+    ["Kind to its tyres", t.car.tyres],
   ];
   return (
     <>
@@ -95,6 +103,27 @@ export default async function TeamPage({ params }: Props) {
         </div>
       </section>
 
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap split flip">
+          <div>
+            <h2>Your car</h2>
+            <p className="lede" style={{ marginBottom: 28 }}>
+              This is how it starts the season, and where it ranks among the eleven. Build a new wing, and you will see it on
+              the car.
+            </p>
+            <dl className="facts ranks">
+              {ranks.map(([name, place]) => (
+                <div key={name} style={{ display: "contents" }}>
+                  <dt>{name}</dt>
+                  <dd>{ordinal(place)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Image className="car" src={`/art/teams/${t.id}-car.webp`} alt={`The ${t.name} car in the game, in dark carbon with the team’s colour`} width={1206} height={660} loading="lazy" />
+        </div>
+      </section>
+
       <section style={{ background: "var(--bg-deep)" }}>
         <div className="wrap">
           <h2 style={{ marginBottom: 36 }}>Your two drivers</h2>
@@ -120,10 +149,8 @@ export default async function TeamPage({ params }: Props) {
           <div>
             <h2>The paper from home</h2>
             <p className="lede">
-              Every Monday {t.paper.name} says what it thinks of you. It is kind after a good race. It is not always a good
-              race.
+              Every Monday {t.paper.name} says what it thinks of you. Win, and you are a hero. Now try the other Sunday.
             </p>
-            <p className="lede">This is one of its stories from the game.</p>
           </div>
           <HomePaper paper={t.paper} />
         </div>
