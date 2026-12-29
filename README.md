@@ -41,6 +41,13 @@ home through a temporary redirect in `next.config.ts`, and its pages are in git 
 1. Add it to `lib/guides.ts`. That puts it on the home page, in the footer, in the list and in the sitemap.
 2. Write `app/guides/<slug>/page.tsx` with `GuidePage`. The short answer comes first.
 
+## The film
+
+`public/film/chicane.mp4` is 1.1 being played in an iPhone 17 Pro simulator: 33 seconds, no sound, about
+4 MB. `chicane.webp` is its first picture. `components/Film.tsx` plays it only in view, and never by itself for
+a reader who asked for less motion or less data. The home page's words beside it quote the first call, so
+change both together.
+
 ## Screenshots
 
 `raw-screenshots/` holds unretouched captures from an iPhone 18 Pro simulator running a made-up

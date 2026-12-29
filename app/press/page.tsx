@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Film from "@/components/Film";
 import { site } from "@/lib/site";
 import { teams } from "@/lib/teams";
 
@@ -107,6 +108,20 @@ export default function Press() {
               or organisation.
             </p>
           </div>
+        </div>
+      </section>
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap split flip">
+          <div>
+            <h2>The game being played</h2>
+            <p className="lede">Half a minute, without sound: a call, a stop, a safety car, and the paper on Monday.</p>
+            <div className="actions">
+              <a className="btn quiet" href="/film/chicane.mp4" download>
+                Download the film
+              </a>
+            </div>
+          </div>
+          <Film label="The game being played on an iPhone" />
         </div>
       </section>
       <section style={{ paddingTop: 0 }}>

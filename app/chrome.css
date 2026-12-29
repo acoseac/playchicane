@@ -41,7 +41,11 @@
 
 /* --- Phones ------------------------------------------------------ */
 .phone { margin: 0 auto; width: 100%; max-width: 330px; border-radius: 52px; padding: 9px; background: #2b2b2e; box-shadow: 0 50px 90px -40px #000, inset 0 0 0 1px #48484d; }
-.phone img { border-radius: 44px; }
+.phone img, .phone video { border-radius: 44px; }
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 1390; background: var(--bg); }
+.film button { position: absolute; right: -8px; bottom: -8px; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); color: var(--text); cursor: pointer; }
+.film button:hover { color: var(--gold); }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(290px, 74vw); gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px max(24px, calc((100vw - var(--page)) / 2 + 24px)) 30px; scrollbar-width: thin; scrollbar-color: var(--raised) transparent; }
 .rail figure { margin: 0; scroll-snap-align: center; }
 .rail figcaption { color: var(--dim); font-size: 1rem; text-align: center; text-wrap: balance; }

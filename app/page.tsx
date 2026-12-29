@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CircuitMap from "@/components/CircuitMap";
+import Film from "@/components/Film";
 import GetTheGame from "@/components/GetTheGame";
 import JsonLd from "@/components/JsonLd";
 import Phone from "@/components/Phone";
@@ -88,17 +89,14 @@ export default function Home() {
           <div>
             <h2>“Box this lap.”</h2>
             <p className="lede">
-              Your driver is thirteenth, with four laps left in the tyres. The map shows where the car would come back out:
-              nineteenth. You have a few seconds.
+              Your driver is thirteenth, with five laps left in the tyres. The map shows where the car would come back out:
+              eighteenth. You have a few seconds.
             </p>
             <p className="lede">
               That is the whole game. You never touch the wheel. You make the calls, and then you live with them.
             </p>
           </div>
-          <Phone
-            shot="callbox"
-            alt="A call during a race. The engineer says: Four laps left on this set. Box this lap for hard. Two answers: box this lap, or stay out."
-          />
+          <Film label="The game being played: the engineer calls the car in, it stops for tyres, the safety car comes out, the paper on Monday, the car in the factory, and five red lights." />
         </div>
       </section>
 
