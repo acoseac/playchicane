@@ -16,5 +16,5 @@ export const site = {
   privacyUpdated: "25 December 2026",
   /** The App Store page. Empty until there is one; every button and the
       structured data follow it. */
-  appStoreURL: "",
+  appStoreURL: "https://apps.apple.com/app/id6852847709",
 } as const;

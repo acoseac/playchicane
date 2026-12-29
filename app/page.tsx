@@ -58,6 +58,10 @@ export default function Home() {
             applicationCategory: "GameApplication",
             playMode: "SinglePlayer",
             inLanguage: "en",
+            ...(site.appStoreURL && {
+              installUrl: site.appStoreURL,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: site.appStoreURL },
+            }),
             author: { "@type": "Person", name: site.developer },
           },
         ]}
@@ -75,7 +79,7 @@ export default function Home() {
           <div className="actions">
             <GetTheGame href="/how-it-plays/">How it plays</GetTheGame>
           </div>
-          {!site.appStoreURL && <p className="soon">Coming to the App Store.</p>}
+          <p className="soon">{site.appStoreURL ? "Free. No adverts." : "Coming to the App Store."}</p>
         </div>
       </section>
 
