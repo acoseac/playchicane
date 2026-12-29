@@ -24,6 +24,7 @@ No database, no API route, no environment variables and no script of our own on 
 | `app/page.tsx` | Home |
 | `app/how-it-plays/` | A race weekend, step by step |
 | `app/circuits/` | The eighteen circuits, from `lib/circuits.json` |
+| `app/teams/` | The eleven teams, from `lib/teams.json` |
 | `app/guides/` | Strategy guides. The list is `lib/guides.ts`; the frame is `components/GuidePage.tsx` |
 | `app/offline-racing-manager/` | The page for people searching for a game that needs no internet |
 | `app/support/`, `app/privacy/` | The words are in `lib/help.ts` and **match the app** (`Chicane/Help/HelpText.swift`). Change both. |
@@ -70,3 +71,9 @@ No real racing series, team, driver or circuit is named anywhere, and neither is
 
 The numbers in `lib/circuits.json` come from the game. After a change to a circuit there, run
 `python3 tools/circuits.py ~/dev/motorsport` and read `lib/circuit-words.ts` again: its sentences quote them.
+
+## Team pages
+
+`node tools/teams.mjs ~/dev/motorsport` makes `lib/teams.json`, the workshops, badges and portraits from the game, with one
+real story from each team's newspaper. It stops if the game no longer prints that story. Our own sentences are in `lib/team-words.ts`:
+read them again after a run.

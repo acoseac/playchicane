@@ -111,3 +111,59 @@
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 26px; }
 .shots figure { margin: 0; }
 .shots img { border-radius: 22px; border: 1px solid var(--line); }
+
+/* --- Teams --------------------------------------------------------- */
+.teams { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.team { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.team:has(a):hover, .team:focus-within { border-color: rgba(255, 199, 51, 0.6); }
+.team-photo { position: relative; border-bottom: 5px solid; }
+.team-photo > img:first-child { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.team-photo .badge { position: absolute; right: 14px; bottom: 12px; width: 64px; height: 64px; }
+.team-words { padding: 20px 22px 24px; }
+.team-words h2 { font-size: 1.35rem; line-height: 1.2; }
+.team-words h2 a { color: inherit; text-decoration: none; }
+.team-words h2 a::after { content: ""; position: absolute; inset: 0; }
+.team-words p { color: var(--dim); margin: 10px 0 0; font-size: 1rem; }
+.team-words .place { color: var(--faint); font-size: 0.92rem; margin-top: 4px; }
+.bars { margin: 18px 0 0; display: grid; gap: 8px; max-width: 300px; }
+.bars div { display: flex; justify-content: space-between; align-items: center; }
+.bars dt { color: var(--dim); font-size: 0.92rem; font-weight: 600; }
+.bars dd { display: flex; gap: 5px; margin: 0; }
+.bars i { width: 24px; height: 7px; border-radius: 4px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+.bars i.on { background: var(--text); }
+.track-head .crumbs a { text-shadow: 0 1px 8px rgb(0 0 0 / 0.9); }
+.track-head .badge { width: 104px; height: 104px; margin-bottom: 20px; }
+.team-facts dd { font-weight: 650; }
+.team-facts dd a { display: block; }
+.drivers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 48px); max-width: 860px; }
+.drivers figure { margin: 0; }
+.drivers img { width: 100%; border-radius: var(--radius); }
+.drivers h3 { color: var(--text); }
+.drivers p { margin: 4px 0 0; font-size: 0.95rem; }
+.drivers .says { color: var(--text); font-size: 1.08rem; line-height: 1.45; margin-top: 10px; }
+
+/* The team's own newspaper: the paper and the inks are the app's. */
+.home-paper { --newsprint: #e8e0cc; color: #1f1c1a; background: var(--newsprint); padding: 26px 28px; border-radius: 3px; font-family: Georgia, "Times New Roman", serif; box-shadow: 0 30px 60px -30px #000; transform: rotate(-1.2deg); }
+.home-paper .masthead { font-weight: 800; font-size: 1.35rem; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid; }
+.home-paper h3 { font-family: inherit; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 12px; }
+.home-paper.shout h3 { font-size: clamp(2rem, 4.6vw, 2.9rem); }
+.home-paper p { margin: 0; }
+.verdict { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(31 28 26 / 0.4); }
+.verdict svg, .verdict .figure { flex: none; }
+.verdict span { display: block; }
+.home-paper.shout .verdict { font-weight: 700; }
+.home-paper.letter .verdict, .home-paper.note .verdict, .home-paper.cartoon .verdict { font-style: italic; }
+.figure { text-align: center; line-height: 1.1; }
+.figure b { display: block; font-size: 2.6rem; }
+.figure small { font-size: 0.8rem; }
+@media (max-width: 480px) { .drivers { grid-template-columns: 1fr; } }
+
+/* --- Bigger screens ------------------------------------------------ */
+.screen { width: 100%; height: auto; border-radius: clamp(8px, 2vw, 24px); border: 1px solid var(--line); }
+/* An open screen and a closed one, as tall as each other. */
+.duo { display: grid; grid-template-columns: 1421fr 688fr; gap: 18px; margin-top: 18px; }
+.wide-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 26px; }
+.wide-shots figure { margin: 0; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 26px; }
+.badges figure { margin: 0; text-align: center; }
+.badges img { width: 84px; height: 84px; margin: 0 auto; }

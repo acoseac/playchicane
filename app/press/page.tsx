@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { site } from "@/lib/site";
+import { teams } from "@/lib/teams";
 
 export const metadata: Metadata = {
   title: "Press kit",
@@ -22,6 +23,15 @@ const shots = [
   ["paper", "The paper on Monday"],
   ["road", "On the road"],
 ];
+
+const wide = [
+  ["ipad", "A race on iPad", 1200],
+  ["ipad-hq", "The team’s headquarters on iPad", 1200],
+  ["ipad-grid", "The starting grid on iPad", 1200],
+  ["ipad-paper", "Monday’s paper on iPad", 1200],
+  ["duo-open", "The race on an open iPhone Duo", 1126],
+  ["duo-team", "Picking a team on an open iPhone Duo", 1126],
+] as const;
 
 const facts: [string, React.ReactNode][] = [
   ["Title", site.name],
@@ -109,6 +119,36 @@ export default function Press() {
                   <Image src={`/screenshots/${file}.webp`} alt={label} width={724} height={1574} />
                 </a>
                 <figcaption>{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <h2 style={{ marginBottom: 30 }}>iPad and iPhone Duo</h2>
+          <div className="wide-shots">
+            {wide.map(([file, label, height]) => (
+              <figure key={file}>
+                <a href={`/screenshots/${file}.webp`} download>
+                  <Image className="screen" src={`/screenshots/${file}.webp`} alt={label} width={1600} height={height} loading="lazy" />
+                </a>
+                <figcaption>{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <h2 style={{ marginBottom: 30 }}>The eleven teams</h2>
+          <div className="badges">
+            {teams.map((t) => (
+              <figure key={t.id}>
+                <a href={`/art/teams/${t.id}-badge.svg`} download>
+                  <Image src={`/art/teams/${t.id}-badge.svg`} alt={`The badge of ${t.name}`} width={84} height={84} unoptimized />
+                </a>
+                <figcaption>{t.name}</figcaption>
               </figure>
             ))}
           </div>

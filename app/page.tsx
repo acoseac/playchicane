@@ -131,6 +131,11 @@ export default function Home() {
               Your owners want a result. Give them a better one, and a bigger team may call. Miss it two years running, and
               you are looking for work.
             </p>
+            <div className="actions">
+              <Link className="btn quiet" href="/teams/">
+                Meet the eleven teams
+              </Link>
+            </div>
           </div>
           <Phone shot="team" alt="Picking a team: each card shows a workshop, a badge, and how much speed and money come with it." />
         </div>
@@ -182,8 +187,24 @@ export default function Home() {
             alt="A race on an iPad: the 3D circuit, a call from the engineer and both cars on one screen."
             width={1600}
             height={1200}
-            style={{ borderRadius: "clamp(8px, 2vw, 24px)", width: "100%", height: "auto", border: "1px solid var(--line, #2c2c2f)" }}
+            className="screen"
           />
+          <div className="duo">
+            <Image
+              src="/screenshots/duo-open.webp"
+              alt="The race on an open iPhone Duo: the circuit fills the screen, with both cars underneath."
+              width={1600}
+              height={1126}
+              className="screen"
+            />
+            <Image
+              src="/screenshots/duo-closed.webp"
+              alt="The same race on a closed iPhone Duo, with the controls down one side."
+              width={724}
+              height={1053}
+              className="screen"
+            />
+          </div>
         </div>
       </section>
 
